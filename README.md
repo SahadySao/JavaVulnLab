@@ -117,7 +117,7 @@ Le code ne compile pas tel quel, et c'est voulu : Joern analyse les sources seul
 | `PathServletContextResource` | oui | `getServletContext().getResourceAsStream("/WEB-INF/reports/" + name)` |
 | `PathSpringClassPathResource` | oui | `new ClassPathResource("templates/" + name)` |
 
-### `xss` : cross-site scripting (50 cas)
+### `xss` : cross-site scripting (61 cas)
 
 | Cas | Vulnérable | Ce qui est testé |
 |---|---|---|
@@ -185,6 +185,17 @@ Le code ne compile pas tel quel, et c'est voulu : Joern analyse les sources seul
 | `XssJsfModelBean` | oui | JSF : bean `@Model`, `escape="false"` |
 | `XssJsfEditableSelect` | oui | JSF : `p:selectOneMenu editable="true"`, `escape="false"` |
 | `XssJsfSelectNotEditable` | non | JSF : `h:selectOneMenu` (valeur contrôlée par JSF), `escape="false"` |
+| `XssJspMotDansTexte` | non | JSP : `out.print("Wrong email...")` ; le mot `email` du texte n'est pas la variable `email` |
+| `XssJspJsonConstant` | non | JSP : JSON constant dont les mots (`payee`, `amount`) sont aussi des variables |
+| `XssJspEchappeurMaison` | non | JSP : `esc()` déclarée dans la page (`<%! %>`) remplace `&` `<` `>` `"` par leurs entités |
+| `XssJspValeurConstante` | non | JSP : `sel()` déclarée dans la page ne rend que `"selected"` ou `""` |
+| `XssJspAideNonEchappee` | oui | JSP : `gras()` déclarée dans la page entoure la valeur de balises sans l'échapper |
+| `XssJspLuEnBase` | non | JSP : `rs.getString(...)` lu en base (second ordre, « à vérifier ») |
+| `XssJsfLienLibelle` | non | JSF : `value` de `h:link` (libellé), `outcome` (vue), `iframe src` qui commence par `#{request.contextPath}` |
+| `XssJsfOutputLinkTete` | oui | JSF : `h:outputLink value="#{param.retour}"` (URL entière) |
+| `XssEncodeurMaison` | non | servlet : encodeur du projet (`replace("<", "&lt;")`...) |
+| `XssEncodeurMaisonPartiel` | oui | servlet : méthode du projet qui n'échappe rien |
+| `XssLongueurEcrite` | non | servlet : `write(tampon fixe, 0, longueur)`, seule la longueur dépend de la requête |
 
 ### `xxe` : XML External Entity (31 cas)
 
@@ -531,7 +542,7 @@ Chaque chaîne Spring Security des cas est limitée à son chemin (`securityMatc
 | `application-configsecu` | oui | Actuator `*`, console H2, pile d'erreur, cookie sans HttpOnly |
 | `application-safe` | non | YAML : `health, info`, `include-stacktrace: never`, cookie sécurisé |
 
-### `journal` : injection dans les journaux (11 cas)
+### `journal` : injection dans les journaux (13 cas)
 
 | Cas | Vulnérable | Ce qui est testé |
 |---|---|---|
@@ -547,6 +558,8 @@ Chaque chaîne Spring Security des cas est limitée à son chemin (`securityMatc
 | `JournalEscapeJava` | non | `StringEscapeUtils.escapeJava` |
 | `JournalNumeric` | non | `@PathVariable long` |
 | `JournalConstantMessage` | non | message constant, la donnée n'est pas journalisée |
+| `JournalUriNonDecodee` | non | `getRequestURI()`, `getRequestURL()`, `getQueryString()` : non décodés par le conteneur |
+| `JournalUriDecodee` | oui | `URLDecoder.decode(request.getRequestURI())` : `%0d%0a` devient un vrai retour à la ligne |
 
 ## Lombok
 

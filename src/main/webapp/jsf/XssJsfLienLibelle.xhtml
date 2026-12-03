@@ -1,0 +1,10 @@
+<!-- SÛR : value de h:link est un libellé (échappé) ; outcome est un identifiant de vue ;
+     src de l'iframe commence par le contexte de l'application (fixé par le serveur) -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="http://java.sun.com/jsf/html">
+<h:body>
+  <h:link value="#{param.reference}" outcome="suivi">
+    <f:param name="reference" value="#{param.reference}" xmlns:f="http://java.sun.com/jsf/core"/>
+  </h:link>
+  <iframe src="#{request.contextPath}/public/carte.xhtml?reference=#{param.reference}"></iframe>
+</h:body>
+</html>

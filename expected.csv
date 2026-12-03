@@ -421,3 +421,16 @@ ConfigJwtUnsigned,configsecu,true,347
 ConfigJwtFromProperty,configsecu,false,798
 application-configsecu,configsecu,true,16
 application-safe,configsecu,false,16
+XssJspMotDansTexte,xss,false,79
+XssJspJsonConstant,xss,false,79
+XssJspEchappeurMaison,xss,false,79
+XssJspValeurConstante,xss,false,79
+XssJspAideNonEchappee,xss,true,79
+XssJspLuEnBase,xss,false,79
+XssJsfLienLibelle,xss,false,79
+XssJsfOutputLinkTete,xss,true,79
+XssEncodeurMaison,xss,false,79
+XssEncodeurMaisonPartiel,xss,true,79
+XssLongueurEcrite,xss,false,79
+JournalUriNonDecodee,journal,false,117
+JournalUriDecodee,journal,true,117
