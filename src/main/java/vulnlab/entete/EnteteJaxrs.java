@@ -5,11 +5,11 @@ import jakarta.ws.rs.Path;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.Response;
 
-/** JAX-RS : en-tête de suivi recopié depuis un paramètre. */
-@Path("/entete/trace")
+/** JAX-RS : nom de fichier de Content-Disposition recopié depuis un paramètre (concaténé dans la valeur). */
+@Path("/entete/telechargement")
 public class EnteteJaxrs {
     @GET
-    public Response trace(@QueryParam("trace") String trace) {
-        return Response.ok("ok").header("X-Trace-Id", trace).build();
+    public Response telecharger(@QueryParam("nom") String nom) {
+        return Response.ok("ok").header("Content-Disposition", "attachment; filename=\"" + nom + "\"").build();
     }
 }

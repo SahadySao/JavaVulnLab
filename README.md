@@ -434,14 +434,14 @@ Mesurés par `Scripts/vue_scan.py` (sans Joern) ; les points « à vérifier » 
 
 | Cas | Vulnérable | Ce qui est testé |
 |---|---|---|
-| `EnteteServletCustom` | oui | `setHeader("X-Request-Source", param)` (servlet) |
+| `EnteteServletCustom` | non | `setHeader("X-Request-Source", param)` (servlet) : en-tête maison sans effet, CR/LF filtrés par Tomcat |
 | `EnteteCorsReflect` | oui | `Access-Control-Allow-Origin` recopie `@RequestHeader("Origin")` |
 | `EnteteCorsAllowlist` | non | origine vérifiée par `ALLOWED_ORIGINS.contains(origin)` |
 | `EnteteContentDisposition` | oui | `ResponseEntity...header(CONTENT_DISPOSITION, "attachment; filename=\"" + name + "\"")` |
 | `EnteteContentDispositionEncoded` | non | nom passé par `URLEncoder.encode` |
 | `EnteteContentType` | oui | `response.setContentType(type)` |
 | `EnteteNameChosen` | oui | `addHeader(header, "1")` : nom choisi par l'utilisateur |
-| `EnteteJaxrs` | oui | JAX-RS `Response.ok().header("X-Trace-Id", trace)` |
+| `EnteteJaxrs` | oui | JAX-RS `Response.ok().header("Content-Disposition", "attachment; filename=\"" + nom + "\"")` |
 | `EnteteSpringHttpHeaders` | oui | `HttpHeaders.add("Refresh", "0;url=" + next)` |
 | `EnteteNumeric` | non | paramètre `int` |
 

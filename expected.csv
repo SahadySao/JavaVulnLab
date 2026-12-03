@@ -328,7 +328,7 @@ SsrfSpringImageIo,ssrf,true,918
 SsrfSpringRequestEntity,ssrf,true,918
 SsrfSpringImageIoFile,ssrf,false,918
 SsrfTypesTemplateBuilder,ssrf,true,918
-EnteteServletCustom,entete,true,113
+EnteteServletCustom,entete,false,113
 EnteteCorsReflect,entete,true,942
 EnteteCorsAllowlist,entete,false,942
 EnteteContentDisposition,entete,true,113

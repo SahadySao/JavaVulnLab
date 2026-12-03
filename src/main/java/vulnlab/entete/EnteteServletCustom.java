@@ -6,7 +6,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
-/** Valeur d'un en-tête libre recopiée depuis la requête (risque selon le serveur et les proxys). */
+/** Sûr : en-tête maison sans effet connu (ni navigateur ni proxy ne l'interprètent), et les retours à la ligne
+  * sont filtrés par le conteneur (Tomcat) : rien à injecter. Filtre EnteteSansEffet. */
 @WebServlet("/entete/custom")
 public class EnteteServletCustom extends HttpServlet {
     @Override
