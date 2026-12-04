@@ -162,6 +162,8 @@ XxeSpringXsltBothAccess,xxe,false,611
 XxeSpringStaxDefensive,xxe,false,611
 XxeXercesSecureProcessing,xxe,true,611
 XxeXercesDisallowDoctype,xxe,false,611
+XxeSpringPoiRawXmlReader,xxe,true,611
+XxeSpringPoiXmlHelper,xxe,false,611
 DeserBatchTasklet,deser,true,502
 SqliSpringCriteriaApi,sqli,false,89
 SqliSpringDateConversion,sqli,false,89
