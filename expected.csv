@@ -189,6 +189,8 @@ PathSpringClassPathResource,pathtraver,true,22
 PathSpringZipFile,pathtraver,true,22
 PathSpringResourceUtils,pathtraver,true,22
 PathSpringLombokService,pathtraver,true,22
+PathSpringBase64UtilsName,pathtraver,false,22
+PathSpringBase64UtilsRaw,pathtraver,true,22
 DeserJmsObjectMessage,deser,true,502
 DeserSpringXStreamWildcardAll,deser,true,502
 DeserServletFilterLambdaAllowed,deser,true,502
