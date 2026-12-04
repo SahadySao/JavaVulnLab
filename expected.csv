@@ -149,6 +149,8 @@ PathSpringCanonicalNio,pathtraver,false,22
 PathSpringCheckBeforeNormalize,pathtraver,true,22
 PathSpringCanonicalFile,pathtraver,false,22
 PathSpringCanonicalNoSeparator,pathtraver,true,22
+PathHutoolNoGuard,pathtraver,true,22
+PathHutoolCheckSlip,pathtraver,false,22
 ZipSlipUnsafe,zipslip,true,22
 ZipSlipNormalized,zipslip,false,22
 ZipSlipCanonicalNoSeparator,zipslip,true,22
