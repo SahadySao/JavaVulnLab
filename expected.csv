@@ -440,3 +440,8 @@ XssEncodeurMaisonPartiel,xss,true,79
 XssLongueurEcrite,xss,false,79
 JournalUriNonDecodee,journal,false,117
 JournalUriDecodee,journal,true,117
+SqliSpringMapKeyPatternSafe,sqli,false,89
+SqliSpringMapKeyPatternVuln,sqli,true,89
+XxeSpringSecureFactorySafe,xxe,false,611
+ZipSlipCanonicalVariableSafe,zipslip,false,22
+ZipSlipFileNameRegexSafe,zipslip,false,22
